@@ -1,0 +1,17 @@
+{
+  "blackout": {
+    "sounds": [
+      "projektred:blackout"
+    ]
+  },
+  "wolf_teleport": {
+    "sounds": [
+      "projektred:wolf_teleport"
+    ]
+  },
+  "sabre_draw": {
+    "sounds": [
+      "projektred:sabre_draw"
+    ]
+  }
+}

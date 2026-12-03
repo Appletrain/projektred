@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "projektred",
+  "version": "${version}",
+  "name": "Projekt Red",
+  "description": "Projekt Red killer role with hidden blade and wolf pack",
+  "authors": [
+    "Catmoon Train Team"
+  ],
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "org.agmas.projektred.ProjektRed"
+    ],
+    "client": [
+      "org.agmas.projektred.client.ProjektRedClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "starrailexpress": ">=4.3.0"
+  },
+  "mixins": [
+    "projektred.mixins.json",
+    {
+      "config": "projektred_voicechat.mixins.json",
+      "environment": "*"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "org.agmas.projektred.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "VoicechatRangeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

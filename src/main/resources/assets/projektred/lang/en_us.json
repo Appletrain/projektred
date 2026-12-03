@@ -1,0 +1,17 @@
+{
+  "star.role.projektred.projekt_red": "Red",
+  "star.role.projektred.projekt_red.desc": "The wolves will catch up to you.",
+  "announcement.star.role.projekt_red": "Red",
+  "announcement.star.goals.projekt_red": "The hunt begins.",
+  "info.screen.roleid.projekt_red": "Killer\nSleeve Blade: right-click to kill, no charge needed, 60s cooldown\nWolf Pack: press the skill to enter free camera, pick a spot within 20 blocks and press again to teleport, right-click cancels. After teleporting your weapon is force-cooled for 15s no matter its cooldown, and non-killer players within 8 blocks are feared for 3s. Feared players take one Hunt Mark, up to three layers. Cooldown 45s\nKiller-team players who kill a marked player gain extra coins: +10 per layer\n\n  -  Fear: feared players see a black screen and are pushed away from you. \n\n  -  Hunt Mark: each layer on a player Red kills cuts Sleeve Blade cooldown by 10s (1 layer = 50s, 3 layers = 30s). Each layer on a feared player cuts the forced weapon cooldown after teleport by 5s (1 layer = 10s, 3 layers = 0s)\n\n  -  Special Blackout: only a 60s cooldown, and only lasts 7s. Red blacking out and other killers blacking out do not share the generic cooldown; if Red blacks out while another wolf already has, that blackout is extended by 5s, and doing so puts other killers blackout on the generic cooldown.\n\n  -  Nightfall: Red is immune to voodoo damage, and kills made during a blackout extend that blackout by 3s. Mind your landing spot, avoid getting stuck in walls or falling into the void",
+  "info.screen.roleid.projekt_red.simple": "A silent sleeve blade, and a pack that runs on fear\n... the wind over the wasteland, wreckage in the dust, howls beneath the stars\n... Red caught the scent. That is prey. Red joins the hunt.",
+  "item.projektred.projekt_red_sabre": "Sleeve Blade",
+  "tooltip.projektred.projekt_red_sabre": "Silent, no charge needed",
+  "skill.projektred.wolf_pack": "Wolf Pack",
+  "death_reason.projektred.sabre_kill": "Sleeve Blade",
+  "item.projektred.sabre_upgrade": "Execution Mode",
+  "shop.projektred.upgrade.owned": "Already upgraded",
+  "tooltip.projektred.sabre_upgrade": "Cuts Sleeve Blade cooldown from 60s to 30s",
+  "tooltip.projektred.sabre_upgrade.1": "Sleeve Blade cooldown becomes 30s",
+  "tooltip.projektred.sabre_upgrade.2": "Killing a marked player cuts Wolf Pack cooldown by 5s per mark layer"
+}

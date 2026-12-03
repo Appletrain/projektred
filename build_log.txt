@@ -1,0 +1,44 @@
+
+> Configure project :
+Fabric Loom: 1.17.13
+
+> Task :clean
+
+> Task :compileJava
+注: D:\MOD文件夹\我的世界\列车mod\残月列车源文件\ProjektRed源码\src\main\java\org\agmas\projektred\client\ProjektRedFirstPersonLock.java使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+Cannot remap method_22976 because it does not exist in any of the targets [net/minecraft/client/renderer/ItemInHandRenderer]
+Cannot remap useBlackout(Lnet/minecraft/class_1657;I)Z because it does not exist in any of the targets [io/wifi/starrailexpress/cca/SREPlayerShopComponent]
+Cannot remap method_1606 because it does not exist in any of the targets [net/minecraft/client/MouseHandler]
+Cannot remap killPlayer(Lnet/minecraft/class_1657;ZLnet/minecraft/class_1657;Lnet/minecraft/class_2960;Z)V because it does not exist in any of the targets [io/wifi/starrailexpress/api/GameMode]
+Cannot remap useBlackout(Lnet/minecraft/class_1657;I)Z because it does not exist in any of the targets [io/wifi/starrailexpress/cca/SREPlayerShopComponent]
+Cannot remap useBlackout(Lnet/minecraft/class_1657;I)Z because it does not exist in any of the targets [io/wifi/starrailexpress/cca/SREPlayerShopComponent]
+Cannot remap method_1434 because it does not exist in any of the targets [net/minecraft/client/KeyMapping]
+Cannot remap method_3950 because it does not exist in any of the targets [net/minecraft/client/renderer/entity/EntityRenderDispatcher]
+> Task :remapSourcesJar
+> Task :remapJar
+> Task :assemble
+> Task :build
+
+[Incubating] Problems report is available at: file:///D:/MOD%E6%96%87%E4%BB%B6%E5%A4%B9/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/%E5%88%97%E8%BD%A6mod/%E6%AE%8B%E6%9C%88%E5%88%97%E8%BD%A6%E6%BA%90%E6%96%87%E4%BB%B6/ProjektRed%E6%BA%90%E7%A0%81/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4s
+8 actionable tasks: 8 executed
