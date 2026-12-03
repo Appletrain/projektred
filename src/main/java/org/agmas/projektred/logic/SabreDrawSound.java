@@ -4,12 +4,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.phys.Vec3;
 import org.agmas.projektred.init.ModItems;
 import org.agmas.projektred.init.ModSounds;
 import org.slf4j.Logger;
@@ -36,10 +34,8 @@ public class SabreDrawSound {
 				Item now = sp.getMainHandItem().getItem();
 				Item before = LAST.put(sp.getUUID(), now);
 				if (now == ModItems.PROJEKT_RED_SABRE && before != ModItems.PROJEKT_RED_SABRE) {
-					// 用 level.playSound(null,...) 而不是 sp.playSound：后者第一个参数是排除名单，
-					// 传自己等于把播放者本人排除掉，自己永远听不见。
-					sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(), ModSounds.SABRE_DRAW,
-							net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
+					// 只发给红自己。别人听见拔刀音就等于知道袖剑在手，这个音效不能外泄。
+					sp.playNotifySound(ModSounds.SABRE_DRAW, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
 				}
 			}
 		});
