@@ -29,30 +29,12 @@ public class WolfPackHandler {
 	public static final double FEAR_RADIUS = 8.0;
 	/** 恐惧总时长 3 秒，整段全黑。解锁后另有 2 秒渐亮，那段不算恐惧期（见 ProjektRedFearClient.FADE_TICKS） */
 	public static final int FEAR_TICKS = 60;
-	/** 落点向下偏移的格数 */
-	private static final double DROP_HEIGHT = 1.62;
-	/** 落点装不下时最多往上抬几格 */
 
 	private static final Logger LOGGER = LoggerFactory.getLogger("projektred");
 
 	private WolfPackHandler() {
 	}
 
-	/** 从 pos 竖直向下找可站立的地面，找不到返 null */
-	/**
-	 * 落点整体能不能装下这个人：把玩家碰撞箱平移到该点，与方块相交就不行。
-	 *
-	 * 射线只保证视线通畅、中心列只保证脚下与头顶两格，都不覆盖身体宽度；
-	 * 斜着贴墙选点时半个身子会插进方块里。这里按箱子复核，不合格就往上找。
-	 */
-	/** 从眼睛朝目标点夹一条射线，命中方块则退到命中点前 0.35 格，再竖直落到地面 */
-	/**
-	 * 落点处理：只按视线方向截到技能范围内，其余一律不判。
-	 *
-	 * 主人 11-18 01:05 裁定「去掉各种限制，直接强制传送到自由视角位置」——
-	 * 不做方块射线、不找地面、不按身体宽度复核、不往上抬，选哪就落哪。
-	 * 落点若在方块里，由原版碰撞自行把人推出来；落点在虚空里就真的落进虚空。
-	 */
 	public static Vec3 clampTarget(ServerPlayer sp, Vec3 want) {
 		Vec3 from = sp.getEyePosition();
 		Vec3 dir = want.subtract(from);
@@ -60,8 +42,8 @@ public class WolfPackHandler {
 		if (dir.length() > RANGE) {
 			at = from.add(dir.normalize().scale(RANGE));
 		}
-		// 落点整体下移一格：自由视角选点时准星通常落在目标方块面上，直接落会站到方块顶上
-		return at.subtract(0.0, DROP_HEIGHT, 0.0);
+		// 落点由客户端算好（含往下探地），这里只做范围收口：防改包瞬移
+		return at;
 	}
 
 	/** 传送 + 落地恐惧。返回是否成功 */

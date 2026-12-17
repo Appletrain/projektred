@@ -6,7 +6,7 @@
   "mixins": [
     "ShopContentMixin",
     "ShopBlackoutMixin",
-    "VoodooImmuneMixin"
+    "ProjektRedSilentStepMixin"
   ],
   "client": [
     "client.HeldItemRendererMixin",

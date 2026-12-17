@@ -26,6 +26,10 @@ public final class ProjektRedFearClient {
 	private static int remainTicks;
 	/** 解锁后的渐亮剩余 tick。0 表示不画 */
 	private static int fadeRemain;
+	/** 服务端推过来的水平基准，只在下一 tick 应用一次 */
+	private static double pendingX;
+	private static double pendingZ;
+	private static boolean hasPending;
 	private static Set<KeyMapping> movementKeys;
 
 	private ProjektRedFearClient() {
@@ -71,6 +75,13 @@ public final class ProjektRedFearClient {
 		return movementKeys.contains(key);
 	}
 
+	/** 服务端推了一格，只改水平 */
+	public static void pushTo(double x, double z) {
+		pendingX = x;
+		pendingZ = z;
+		hasPending = true;
+	}
+
 	public static void lock(float yaw, int ticks) {
 		locked = true;
 		lockYaw = yaw;
@@ -88,6 +99,14 @@ public final class ProjektRedFearClient {
 	}
 
 	public static void tick(Minecraft mc) {
+		// 只对齐水平分量，y 保持客户端自己算出来的值——服务端不走重力，
+		// 一旦把 y 也钉死，被推的人就会悬空平移。
+		if (hasPending) {
+			if (mc.player != null) {
+				mc.player.setPos(pendingX, mc.player.position().y, pendingZ);
+			}
+			hasPending = false;
+		}
 		if (!locked) {
 			if (fadeRemain > 0) {
 				fadeRemain--;

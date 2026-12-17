@@ -32,6 +32,11 @@ public class ProjektRedClient implements ClientModInitializer {
 				org.agmas.projektred.network.ProjektRedCamResultPayload.TYPE,
 				(payload, context) -> context.client().execute(() -> ProjektRedFreeCam.onResult(payload.ok())));
 
+		// 恐惧推力：只收水平坐标，y 不动
+		ClientPlayNetworking.registerGlobalReceiver(org.agmas.projektred.network.ProjektRedFearPosPayload.TYPE,
+				(payload, context) -> context.client().execute(
+						() -> ProjektRedFearClient.pushTo(payload.x(), payload.z())));
+
 		ClientPlayNetworking.registerGlobalReceiver(org.agmas.projektred.network.ProjektRedFearPayload.TYPE,
 				(payload, context) -> context.client().execute(() -> {
 					if (payload.active()) {

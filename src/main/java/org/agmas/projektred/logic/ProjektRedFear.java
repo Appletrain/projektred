@@ -93,17 +93,16 @@ public final class ProjektRedFear {
 			p.move(net.minecraft.world.entity.MoverType.SELF, fear.dir.scale(STEP));
 			p.fallDistance = 0.0f;
 			p.hurtMarked = true;
-			// 朝向也走服务端强制。客户端那层每 tick 写 yRot 只能压住水平，而且会被
-			// 上行包和位置包来回覆盖；把 yaw 塞进 position 包，客户端 absMoveTo 会连朝向一起定住。
-			// 不在服务端每 tick 掰朝向:客户端那层已经锁住输入,服务端再掰等于每 tick
-			// 把玩家的转向请求抹一次。只在真被掰歪时靠位置包纠正。
-			float yawDiff = Math.abs(net.minecraft.util.Mth.wrapDegrees(fear.yaw - p.getYRot()));
-			// 服务端推的只是自己那份，客户端不知道自己该动。不纠正的话下一 tick
+			// 服务端推的只是自己那份，客户端不知道自己该动。不同步的话下一 tick
 			// 客户端上行包会把它那份旧位置发上来，观感就是推出去又弹回来。
-			// 位移或朝向还偏着才发，撞墙不动、朝向也对的时候不要每 tick 刷位置包。
-			boolean moved = p.getX() != beforeX || p.getY() != beforeY || p.getZ() != beforeZ;
-			if (moved || yawDiff > 0.5f) {
-				p.connection.teleport(p.getX(), p.getY(), p.getZ(), fear.yaw, p.getXRot());
+			//
+			// 这里只能发水平坐标，绝不能走 connection.teleport：那条包是整份位置，
+			// 连 y 一起钉死。服务端不跑重力，客户端算出来的下落每 tick 被拉回原高度，
+			// 表现就是被恐惧的人悬空平移。y 交给客户端自己算，它踩得到地也掉得下去。
+			boolean moved = p.getX() != beforeX || p.getZ() != beforeZ;
+			if (moved) {
+				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p,
+						new org.agmas.projektred.network.ProjektRedFearPosPayload(p.getX(), p.getZ()));
 			}
 			fear.remain--;
 			if (fear.remain <= 0) {

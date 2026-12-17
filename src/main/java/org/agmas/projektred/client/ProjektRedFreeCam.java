@@ -24,6 +24,8 @@ public final class ProjektRedFreeCam {
 
 	private static final double CAM_SPEED = 0.6;
 	private static final double MAX_DISTANCE = 20.0;
+	/** 落点往下探地面的最大格数（07:46 主人口径：探到就站上去，探不到原样传） */
+	private static final double DROP = 1.62;
 
 	private static boolean active;
 	private static Vec3 camPos;
@@ -65,8 +67,12 @@ public final class ProjektRedFreeCam {
 	public static void confirm() {
 		if (!active || camPos == null) return;
 		if (pending) return;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) return;
 		pending = true;
-		ClientPlayNetworking.send(new ProjektRedCamPayload(camPos));
+		Vec3 pos = camPos;
+		Vec3 grounded = ground(mc, pos);
+		ClientPlayNetworking.send(new ProjektRedCamPayload(grounded != null ? grounded : pos));
 	}
 
 	/** 服务端回执：成了才退，没成留在选点状态，再按一次就是重试。 */
@@ -127,6 +133,26 @@ public final class ProjektRedFreeCam {
 		} catch (Throwable t) {
 			return true;
 		}
+	}
+
+	/** 落点往下探 DROP 格内的地面：脚与头顶两格都空、脚下有支撑才算数；探不到返 null 按原样传 */
+	private static Vec3 ground(Minecraft mc, Vec3 pos) {
+		if (mc.level == null) return null;
+		net.minecraft.core.BlockPos last = null;
+		for (int i = 0; i * 0.05 <= DROP + 1e-9; i++) {
+			double dy = i * 0.05;
+			net.minecraft.core.BlockPos feet = net.minecraft.core.BlockPos.containing(pos.x, pos.y - dy, pos.z);
+			if (feet.equals(last)) continue;
+			last = feet;
+			net.minecraft.core.BlockPos head = feet.above();
+			if (!mc.level.getBlockState(feet).getCollisionShape(mc.level, feet).isEmpty()) return null;
+			if (!mc.level.getBlockState(head).getCollisionShape(mc.level, head).isEmpty()) return null;
+			net.minecraft.core.BlockPos below = feet.below();
+			if (!mc.level.getBlockState(below).getCollisionShape(mc.level, below).isEmpty()) {
+				return new Vec3(pos.x, feet.getY(), pos.z);
+			}
+		}
+		return null;
 	}
 
 	private static boolean rawDown(Minecraft mc, KeyMapping km) {

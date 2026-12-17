@@ -17,6 +17,7 @@ public class ProjektRedNet {
 		PayloadTypeRegistry.playS2C().register(ProjektRedFreeCamPayload.TYPE, ProjektRedFreeCamPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(org.agmas.projektred.network.ProjektRedFearPayload.TYPE, org.agmas.projektred.network.ProjektRedFearPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(ProjektRedMarksPayload.TYPE, ProjektRedMarksPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(org.agmas.projektred.network.ProjektRedFearPosPayload.TYPE, org.agmas.projektred.network.ProjektRedFearPosPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(ProjektRedStabPayload.TYPE, ProjektRedStabPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(ProjektRedHitAnimPayload.TYPE, ProjektRedHitAnimPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(
