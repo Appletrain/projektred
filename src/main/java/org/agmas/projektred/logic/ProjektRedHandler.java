@@ -1,5 +1,7 @@
 package org.agmas.projektred.logic;
 
+import io.wifi.starrailexpress.contract.economy.EconomyEvents.LedgerCategory;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -74,7 +76,7 @@ public class ProjektRedHandler {
 				LOGGER.warn("[projektred] kill coin skipped, shop component null for {}", killer.getGameProfile().getName());
 				return;
 			}
-			shop.addToBalance(layers * COIN_PER_STACK);
+			shop.award(layers * COIN_PER_STACK, LedgerCategory.MODIFIER_EFFECT);
 			// 击杀带标记的玩家，每层额外减狼群技能冷却 5 秒（45 → 40/35/30）。
 			// setSkillCooldown 是覆盖写不是减法，所以要读当前剩余再减。
 			var ability = io.wifi.starrailexpress.cca.SREAbilityPlayerComponent.KEY.get(killer);
