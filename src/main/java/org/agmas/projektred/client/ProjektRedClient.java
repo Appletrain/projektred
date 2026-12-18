@@ -2,7 +2,7 @@ package org.agmas.projektred.client;
 
 import io.wifi.starrailexpress.contract.client.PlayerDimensionsAndRenderApi;
 import io.wifi.starrailexpress.content.block_entity.PlateTrayBlockEntity;
-import io.wifi.starrailexpress.client.SREClient;
+import io.wifi.starrailexpress.api.role.RoleClient;
 import io.wifi.starrailexpress.index.TMMParticles;
 import com.habitrain.core.api.client.input.ClientInputLockApi;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -35,7 +35,7 @@ public class ProjektRedClient implements ClientModInitializer {
             if (color != 0) graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), color);
         });
         PlateTrayBlockEntity.registerClientTick((world, pos, tray) -> {
-            if (tray.getPoisoner() == null || tray.getArmorer() != null || !SREClient.isKiller()) return;
+            if (tray.getPoisoner() == null || tray.getArmorer() != null || !RoleClient.isKiller()) return;
             if (world.random.nextInt(20) >= 17) world.addParticle(TMMParticles.POISON,
                     pos.getX() + .5, pos.getY(), pos.getZ() + .5, 0, .05, 0);
         });

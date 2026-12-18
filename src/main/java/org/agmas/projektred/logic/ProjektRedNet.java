@@ -1,5 +1,6 @@
 package org.agmas.projektred.logic;
 
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import org.agmas.projektred.network.ProjektRedCamPayload;
@@ -63,7 +64,7 @@ public class ProjektRedNet {
 					if (world == null) return;
 					if (!world.isRole(sp, org.agmas.projektred.game.roles.killer.ProjektRedRole.PROJEKT_RED)) return;
 					if (!(sp.serverLevel().getEntity(payload.target()) instanceof net.minecraft.server.level.ServerPlayer victim)) return;
-					if (!io.wifi.starrailexpress.game.GameUtils.isPlayerAliveAndSurvival(victim)) return;
+					if (!PlayerParticipation.isActive(victim)) return;
 					net.minecraft.world.item.ItemStack held = sp.getMainHandItem();
 					if (!(held.getItem() instanceof org.agmas.projektred.content.item.ProjektRedSabreItem sabre)) return;
 					if (sp.getCooldowns().isOnCooldown(sabre)) return;

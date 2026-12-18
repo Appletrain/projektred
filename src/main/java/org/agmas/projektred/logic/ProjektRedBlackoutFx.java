@@ -2,7 +2,7 @@ package org.agmas.projektred.logic;
 
 import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
-import io.wifi.starrailexpress.game.GameUtils;
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,7 +43,7 @@ public final class ProjektRedBlackoutFx {
 		if (game == null) return 0;
 		int n = 0;
 		for (ServerPlayer p : level.players()) {
-			if (!GameUtils.isPlayerAliveAndSurvival(p)) continue;
+			if (!PlayerParticipation.isActive(p)) continue;
 			SRERole role = game.getRole(p);
 			if (role == null) continue;
 			if (role.canUseKiller()) continue;

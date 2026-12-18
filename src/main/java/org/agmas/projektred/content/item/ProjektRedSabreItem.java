@@ -2,7 +2,7 @@ package org.agmas.projektred.content.item;
 
 import io.wifi.starrailexpress.content.item.api.SREItemProperties.TrainWeapon;
 import io.wifi.starrailexpress.content.item.api.SREItemProperties.LeftClickHurtable;
-import io.wifi.starrailexpress.game.GameUtils;
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -52,7 +52,7 @@ public class ProjektRedSabreItem extends Item implements TrainWeapon, LeftClickH
 			return InteractionResultHolder.pass(stack);
 		}
 		HitResult hit = ProjectileUtil.getHitResultOnViewVector(player,
-				entity -> entity instanceof Player p && GameUtils.isPlayerAliveAndSurvival(p), CLIENT_REACH);
+				entity -> entity instanceof Player p && PlayerParticipation.isActive(p), CLIENT_REACH);
 		if (hit instanceof EntityHitResult ehr && ehr.getEntity() instanceof Player) {
 			ClientPlayNetworking.send(new ProjektRedStabPayload(ehr.getEntity().getId()));
 		}
