@@ -2,7 +2,6 @@ package org.agmas.projektred.game.roles.killer;
 
 import io.wifi.starrailexpress.api.NormalRole;
 import io.wifi.starrailexpress.api.SRERole;
-import io.wifi.starrailexpress.api.TMMRoles;
 import io.wifi.starrailexpress.util.ShopEntry;
 import net.minecraft.resources.ResourceLocation;
 import org.agmas.projektred.ProjektRed;
@@ -35,7 +34,7 @@ public class ProjektRedRole extends NormalRole {
 	}
 
 	static {
-		PROJEKT_RED = TMMRoles.registerRole(new ProjektRedRole(
+		PROJEKT_RED = new ProjektRedRole(
 				PROJEKT_RED_ID,
 				PROJEKT_RED_COLOR,
 				false,
@@ -43,7 +42,7 @@ public class ProjektRedRole extends NormalRole {
 				SRERole.MoodType.FAKE,
 				Integer.MAX_VALUE,
 				true
-		))
+		)
 				.setOccupiedRoleCount(1)
 				.setCanBeRandomedByOtherRoles(true)
 				.setCanSetSpawnInfoInConfig(false)

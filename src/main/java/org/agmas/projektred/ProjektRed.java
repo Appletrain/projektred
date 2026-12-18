@@ -1,5 +1,10 @@
 package org.agmas.projektred;
 
+import io.wifi.starrailexpress.contract.role.RoleBehaviorEvents;
+import io.wifi.starrailexpress.contract.match.PlayerRuleEvents;
+import org.agmas.projektred.logic.ProjektRedBlackout;
+import org.agmas.projektred.logic.ProjektRedUpgrade;
+import net.minecraft.server.level.ServerPlayer;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.agmas.projektred.init.ModItems;
@@ -21,6 +26,8 @@ public class ProjektRed implements ModInitializer {
 		ModItems.init();
 		ModSounds.init();
 		ModRoles.init();
+        RoleBehaviorEvents.registerBlackout(new ProjektRedBlackout());
+        PlayerRuleEvents.SILENT_STEPS.register(player -> player instanceof ServerPlayer server && ProjektRedUpgrade.has(server));
 		ProjektRedSkills.init();
 		org.agmas.projektred.logic.ProjektRedFear.init();
 		org.agmas.projektred.logic.ProjektRedMarksSync.init();

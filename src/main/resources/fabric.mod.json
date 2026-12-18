@@ -10,6 +10,7 @@
   "license": "GPL-3.0",
   "environment": "*",
   "entrypoints": {
+    "habitrain:role_extensions": ["org.agmas.projektred.RoleProvider"],
     "main": [
       "org.agmas.projektred.ProjektRed"
     ],
@@ -18,14 +19,15 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.18.0",
+    "habitrain_core": ">=2.2.0",
+    "fabricloader": ">=${loader_version}",
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*",
-    "starrailexpress": ">=4.3.0"
+    "starrailexpress": ">=${sre_version}"
   },
+  "accessWidener": "projektred.accesswidener",
   "mixins": [
-    "projektred.mixins.json",
     {
       "config": "projektred_voicechat.mixins.json",
       "environment": "*"

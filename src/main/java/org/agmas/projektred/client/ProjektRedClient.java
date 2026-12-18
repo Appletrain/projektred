@@ -1,5 +1,13 @@
 package org.agmas.projektred.client;
 
+import io.wifi.starrailexpress.contract.client.PlayerDimensionsAndRenderApi;
+import io.wifi.starrailexpress.content.block_entity.PlateTrayBlockEntity;
+import io.wifi.starrailexpress.client.SREClient;
+import io.wifi.starrailexpress.index.TMMParticles;
+import com.habitrain.core.api.client.input.ClientInputLockApi;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.Minecraft;
+import org.agmas.projektred.ProjektRed;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -16,6 +24,21 @@ public class ProjektRedClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+        ClientInputLockApi.registerInputLock(ProjektRed.id("fear"), player -> ProjektRedFearClient.isLocked()
+                ? ClientInputLockApi.LOCK_MOVEMENT | ClientInputLockApi.LOCK_CAMERA_ROTATION
+                    | ClientInputLockApi.LOCK_JUMP | ClientInputLockApi.LOCK_SNEAK : 0);
+        PlayerDimensionsAndRenderApi.HIDE_PLAYER.register(player ->
+                player == Minecraft.getInstance().player && ProjektRedFreeCam.isActive());
+        PlayerDimensionsAndRenderApi.HIDE_HANDS.register(player -> ProjektRedFreeCam.isActive());
+        HudRenderCallback.EVENT.register((graphics, delta) -> {
+            int color = ProjektRedFearClient.overlayAlpha();
+            if (color != 0) graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), color);
+        });
+        PlateTrayBlockEntity.registerClientTick((world, pos, tray) -> {
+            if (tray.getPoisoner() == null || tray.getArmorer() != null || !SREClient.isKiller()) return;
+            if (world.random.nextInt(20) >= 17) world.addParticle(TMMParticles.POISON,
+                    pos.getX() + .5, pos.getY(), pos.getZ() + .5, 0, .05, 0);
+        });
 		ClientPlayNetworking.registerGlobalReceiver(ProjektRedFreeCamPayload.TYPE,
 				(payload, context) -> context.client().execute(() -> {
 					if (!payload.enter()) {
