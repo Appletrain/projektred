@@ -1,0 +1,41 @@
+{
+  "faction": "starrailexpress:killer",
+  "spawn": {
+    "max_count": 1
+  },
+  "skills": [
+    {
+      "slot": "primary_g",
+      "handler": "projektred:wolf_pack",
+      "cooldown_ticks": 900,
+      "initial_charges": -1,
+      "show_on_hud": true
+    }
+  ],
+  "components": {
+    "starrailexpress:shop_catalog": {
+      "entries": [
+        {
+          "item": "projektred:projekt_red_sabre",
+          "cost": 105
+        },
+        {
+          "item": "trainmurdermystery:lockpick",
+          "cost": 50
+        },
+        {
+          "item": "trainmurdermystery:blackout",
+          "cost": 50
+        },
+        {
+          "item": "trainmurdermystery:poison_vial",
+          "cost": 200
+        },
+        {
+          "item": "projektred:execution_mode",
+          "cost": 400
+        }
+      ]
+    }
+  }
+}

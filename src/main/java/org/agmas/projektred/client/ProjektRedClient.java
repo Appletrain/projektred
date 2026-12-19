@@ -8,7 +8,7 @@ import com.habitrain.core.api.client.input.ClientInputLockApi;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import org.agmas.projektred.ProjektRed;
-import net.fabricmc.api.ClientModInitializer;
+import io.wifi.starrailexpress.api.registry.RoleClientBootstrap;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Environment(EnvType.CLIENT)
-public class ProjektRedClient implements ClientModInitializer {
+public class ProjektRedClient implements RoleClientBootstrap.Initializer {
 
 	@Override
 	public void onInitializeClient() {

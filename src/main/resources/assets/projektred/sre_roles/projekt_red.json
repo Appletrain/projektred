@@ -1,0 +1,10 @@
+{
+  "theme": {
+    "primary_color": "#BE1E2D"
+  },
+  "localization": {
+    "name_key": "role.projektred.projekt_red.name",
+    "intro_key": "role.projektred.projekt_red.intro",
+    "announcement_key": "announcement.sre.role.projektred.projekt_red"
+  }
+}

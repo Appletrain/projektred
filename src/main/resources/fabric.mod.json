@@ -10,11 +10,11 @@
   "license": "GPL-3.0",
   "environment": "*",
   "entrypoints": {
-    "habitrain:role_extensions": ["org.agmas.projektred.RoleProvider"],
+    "sre:role_bootstrap": ["org.agmas.projektred.RoleProvider"],
     "main": [
       "org.agmas.projektred.ProjektRed"
     ],
-    "client": [
+    "sre:role_client_bootstrap": [
       "org.agmas.projektred.client.ProjektRedClient"
     ]
   },
@@ -26,11 +26,5 @@
     "fabric-api": "*",
     "starrailexpress": ">=${sre_version}"
   },
-  "accessWidener": "projektred.accesswidener",
-  "mixins": [
-    {
-      "config": "projektred_voicechat.mixins.json",
-      "environment": "*"
-    }
-  ]
+  "accessWidener": "projektred.accesswidener"
 }
