@@ -90,6 +90,13 @@ public class ProjektRedClient implements RoleClientBootstrap.Initializer {
 					}
 				}));
 
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> client.execute(() -> {
+                    if (client.getConnection() != null && client.getConnection() != handler) return;
+                    ProjektRedMarksHud.apply(java.util.Map.of());
+                    ProjektRedFearClient.reset();
+                    if (ProjektRedFreeCam.isActive()) ProjektRedFreeCam.exit();
+                }));
 		ClientTickEvents.END_CLIENT_TICK.register(ProjektRedFreeCam::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(ProjektRedFearClient::tick);
 		ProjektRedMarksHud.init();

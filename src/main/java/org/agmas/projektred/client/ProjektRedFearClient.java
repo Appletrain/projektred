@@ -73,6 +73,11 @@ public final class ProjektRedFearClient {
         remainTicks = 0;
     }
 
+    static void reset() {
+        locked = hasPending = false;
+        remainTicks = fadeRemain = 0;
+    }
+
     public static void tick(Minecraft mc) {
         // 只对齐水平分量，y 保持客户端自己算出来的值——服务端不走重力，
         // 一旦把 y 也钉死，被推的人就会悬空平移。
