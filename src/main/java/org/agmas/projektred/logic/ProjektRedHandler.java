@@ -46,11 +46,7 @@ public class ProjektRedHandler {
 		io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(level -> clearAll());
 		io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((level, game) ->
 				clearAll(level instanceof net.minecraft.server.level.ServerLevel sl ? sl.getServer() : null));
-		// 标记挂在玩家身上，人一死就该没。
-		// 击杀奖励与死亡事件可能挤在同一 tick，次序不赌——字节码里 playerKilled(645) 早于
-		// OnPlayerDeath(2233)，但 01:31 实测读到的层数是 0，真因待 death mark clear 打点确认。
-		// 恐惧盖了一层，被杀时 layers=0，标记在 playerKilled 之前就没了）。所以不赌次序，
-		// 把清理推到下一 tick，击杀那边一定读得到层数。
+		// 已确认击杀的回调先读取层数，再由死亡通知清理标记。
 		io.wifi.starrailexpress.event.OnPlayerDeath.EVENT.register((player, deathReason) -> {
 			if (player == null) return;
 			UUID id = player.getUUID();
@@ -59,8 +55,7 @@ public class ProjektRedHandler {
 			else dropMarks(id);
 		});
 		// 击杀奖励：杀手阵营击杀带狩猎标记的玩家，每层额外 10 金币。
-		// 读层数时标记一定还在——上面的清理已推到下一 tick，不再依赖事件次序。
-		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.EVENT.register((victim, killer, reason) -> {
+		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.CONFIRMED.register((victim, killer, reason) -> {
 			if (killer == null || victim == null) return;
 			int layers = layersOf(victim.getUUID());
 			boolean isKiller = io.wifi.starrailexpress.cca.SREGameWorldComponent.isKillerTeamStatic(killer);
@@ -91,7 +86,7 @@ public class ProjektRedHandler {
 		// 关灯期间红杀人，场上每一条灯的剩余时间各 +3 秒。主人口径：不区分谁关的灯，
 		// 只要灯还亮着（isBlackoutActive 为真）就延，没有上限，连杀继续叠。
 		// 落实点在 ProjektRedBlackout：serverTick 每 tick 从条目 time 重算剩余量。
-		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.EVENT.register((victim, killer, reason) -> {
+		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.CONFIRMED.register((victim, killer, reason) -> {
 			if (killer == null || victim == null) return;
 			var game = io.wifi.starrailexpress.cca.SREGameWorldComponent.getInstance(killer);
 			if (game == null) return;
@@ -112,7 +107,7 @@ public class ProjektRedHandler {
 		});
 		// 三层标记的人被非红（含旁观、无角色）击杀，标记传给半径 5 格内最近的非杀手玩家，
 		// 被传者听狼群音效。与上面两条同挂 OnPlayerKilledPlayer：读层数时死亡清理还没跑。
-		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.EVENT.register((victim, killer, reason) -> {
+		io.wifi.starrailexpress.event.OnPlayerKilledPlayer.CONFIRMED.register((victim, killer, reason) -> {
 			if (killer == null || victim == null) return;
 			if (layersOf(victim.getUUID()) < MAX_STACKS) return;
 			var game = io.wifi.starrailexpress.cca.SREGameWorldComponent.getInstance(killer);
