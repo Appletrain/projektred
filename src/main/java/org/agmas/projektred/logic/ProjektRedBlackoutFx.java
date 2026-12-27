@@ -2,6 +2,7 @@ package org.agmas.projektred.logic;
 
 import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
+import io.wifi.starrailexpress.cca.SREWorldBlackoutComponent;
 import io.wifi.starrailexpress.contract.match.PlayerParticipation;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -20,8 +21,8 @@ import net.minecraft.world.effect.MobEffects;
  * 这里把在场玩家身上已有的这两种效果拉长到跟条目同期：只调时长，不重新给，
  * 巫师自己那份 extendShadowDarkness 加的不会被重置成短时。
  *
- * 筛选必须复刻原版那三道门（有角色 / 不是杀手 / 不是中立 / 不能无视关灯），
- * 少一道就会波及本来免疫关灯的人。
+ * 筛选与上游 SREWorldBlackoutComponent.isBlackoutExemptRole 保持一致，
+ * 避免波及杀手、帮杀手中立、熄灯豁免角色（如魔术师）以及具备杀手透视的独立中立阵营。
  */
 public final class ProjektRedBlackoutFx {
 
@@ -46,9 +47,7 @@ public final class ProjektRedBlackoutFx {
 			if (!PlayerParticipation.isActive(p)) continue;
 			SRERole role = game.getRole(p);
 			if (role == null) continue;
-			if (role.canUseKiller()) continue;
-			if (role.isNeutralForKiller()) continue;
-			if (role.canIgnoreBlackout(p)) continue;
+			if (SREWorldBlackoutComponent.isBlackoutExemptRole(role, p)) continue;
 			boolean a = push(p, MobEffects.BLINDNESS, targetTicks + SLACK);
 			boolean b = push(p, MobEffects.DARKNESS, targetTicks + SLACK);
 			if (a || b) n++;
